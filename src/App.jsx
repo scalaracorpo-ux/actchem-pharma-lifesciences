@@ -4,7 +4,6 @@ const navigation = [
   { label: "Home", href: "#home" },
   { label: "About Us", href: "#about" },
   { label: "Services & Products", href: "#services" },
-  { label: "Why Choose Us", href: "#why-us" },
   { label: "Contact Us", href: "#contact" },
 ];
 
@@ -44,45 +43,6 @@ const serviceGroups = [
       "HPLC Columns",
       "GC Columns",
     ],
-  },
-];
-
-const focusAreas = [
-  {
-    title: "Pharmaceutical Industry Focus",
-    description:
-      "A business centered on pharmaceutical research, products and technical support.",
-    icon: "molecule",
-  },
-  {
-    title: "API Research & Development",
-    description:
-      "API process research and process development as part of our service offering.",
-    icon: "flask",
-  },
-  {
-    title: "Analytical Expertise",
-    description:
-      "Analytical expert consultations for pharmaceutical-focused requirements.",
-    icon: "chart",
-  },
-  {
-    title: "Technology Transfer Support",
-    description:
-      "Support for technology transfer and manufacturing consultation needs.",
-    icon: "transfer",
-  },
-  {
-    title: "Pharmaceutical Product Supply",
-    description:
-      "Trading in drug substances, drug products and analytical supplies.",
-    icon: "box",
-  },
-  {
-    title: "Manufacturing Consultation",
-    description:
-      "Consultative support for pharmaceutical manufacturing considerations.",
-    icon: "people",
   },
 ];
 
@@ -127,24 +87,6 @@ function Icon({ name, size = 24 }) {
         <path d="m9.2 7 5.7-.7M8 9l2.7 5.5m5.1-6.7-2.6 6.4" />
       </>
     ),
-    transfer: (
-      <>
-        <path d="M4 7h14l-3-3M20 17H6l3 3" />
-        <path d="M18 7v4M6 17v-4" />
-      </>
-    ),
-    box: (
-      <>
-        <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Z" />
-        <path d="m4.5 7.8 7.5 4.3 7.5-4.3M12 12v9M8 5.3l8 4.5" />
-      </>
-    ),
-    people: (
-      <>
-        <circle cx="9" cy="8" r="3" />
-        <path d="M3.5 20v-1.6A4.4 4.4 0 0 1 8 14h2a4.4 4.4 0 0 1 4.5 4.4V20M16 5.3a3 3 0 0 1 0 5.8M17 14h1a3.5 3.5 0 0 1 3.5 3.5V20" />
-      </>
-    ),
     arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
     check: <path d="m5 12 4 4L19 6" />,
     plus: <path d="M12 5v14m-7-7h14" />,
@@ -156,15 +98,7 @@ function Icon({ name, size = 24 }) {
 function Brand({ inverse = false }) {
   return (
     <a className={`brand${inverse ? " brand--inverse" : ""}`} href="#home" aria-label="ActChem Pharma Lifesciences home">
-      <span className="brand__mark" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </span>
-      <span className="brand__name">
-        <strong>ActChem</strong>
-        <small>PHARMA LIFESCIENCES</small>
-      </span>
+      <img className="brand__logo" src={`${import.meta.env.BASE_URL}actchem-logo.png`} alt="" />
     </a>
   );
 }
@@ -322,34 +256,6 @@ function Services() {
   );
 }
 
-function WhyChooseUs() {
-  return (
-    <section className="why section-pad" id="why-us">
-      <div className="why__image" aria-hidden="true" />
-      <div className="container why__inner">
-        <div className="why__intro">
-          <SectionHeading
-            eyebrow="THE ACTCHEM APPROACH"
-            title="Focused on the work that moves science forward."
-            copy="Our business brings together pharmaceutical services, analytical consultation and product supply under one focused partner."
-          />
-          <a className="button button--light" href="#contact">Connect with our team <Icon name="arrow" size={17} /></a>
-        </div>
-        <div className="why__grid">
-          {focusAreas.map((area, index) => (
-            <article className="focus-card" key={area.title}>
-              <span className="focus-card__index">0{index + 1}</span>
-              <span className="focus-card__icon"><Icon name={area.icon} size={24} /></span>
-              <h3>{area.title}</h3>
-              <p>{area.description}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <section className="contact section-pad" id="contact">
@@ -436,7 +342,6 @@ export default function App() {
         <Hero />
         <About />
         <Services />
-        <WhyChooseUs />
         <Contact />
       </main>
       <Footer />
